@@ -762,35 +762,60 @@ footer {
 @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50%       { transform: translateY(-8px); }
-    @media (max-width: 900px) {
+    @media (max-width: 768px) {
 
-    .hero-inner {
-        flex-direction: column;
+    body {
+        overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+        flex-wrap: wrap;
+        width: 95%;
+        gap: 8px;
+    }
+
+    /* HERO */
+    .hero {
+        padding: 100px 20px;
         text-align: center;
     }
 
-    nav {
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 95%;
-    }
-
-    .hero {
-        padding: 100px 20px;
+    .hero-inner {
+        flex-direction: column !important;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
     }
 
     .hero-name {
-        font-size: 30px;
+        font-size: 28px;
     }
 
-    .skills-grid,
+    /* ABOUT / TEXT FIX */
+    p {
+        word-wrap: break-word;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* PROJECTS */
     .projects-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
     }
 
+    /* CONTACT */
     .contact-links {
         flex-direction: column;
         align-items: center;
+        gap: 12px;
+    }
+
+    .contact-title {
+        font-size: 28px;
     }
 }
 }
