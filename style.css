@@ -2,7 +2,6 @@
    SUMIT MISHRA — PORTFOLIO STYLESHEET
    ============================================ */
 
-/* ── CSS VARIABLES (your brand colors) ── */
 :root {
     --bg:       #080810;
     --surface:  #0f0f1a;
@@ -14,7 +13,6 @@
     --card:     rgba(255, 255, 255, 0.03);
 }
 
-/* ── RESET ── */
 * {
     margin: 0;
     padding: 0;
@@ -23,6 +21,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -30,9 +29,10 @@ body {
     background-color: var(--bg);
     color: var(--text);
     overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
 }
 
-/* ── NOISE TEXTURE OVERLAY ── */
 body::before {
     content: '';
     position: fixed;
@@ -55,13 +55,15 @@ nav {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(15, 15, 26, 0.7);
+    background: rgba(15, 15, 26, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);
     border-radius: 50px;
     padding: 8px 10px;
     animation: fadeDown 0.8s ease forwards;
+    white-space: nowrap;
+    max-width: 95vw;
 }
 
 .nav-logo {
@@ -70,20 +72,18 @@ nav {
     font-size: 15px;
     color: var(--text);
     padding: 6px 16px;
-    margin-right: 8px;
+    margin-right: 4px;
     letter-spacing: 0.5px;
 }
 
-.nav-logo span {
-    color: var(--accent);
-}
+.nav-logo span { color: var(--accent); }
 
 .nav-btn {
     text-decoration: none;
     color: var(--muted);
     font-size: 13px;
     font-weight: 500;
-    padding: 7px 18px;
+    padding: 7px 16px;
     border-radius: 50px;
     transition: all 0.25s ease;
 }
@@ -107,16 +107,14 @@ nav {
     border-radius: 50px;
     color: white;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    box-shadow: 0 0 20px rgba(124, 106, 255, 0.4),
-                0 0 40px rgba(124, 106, 255, 0.15);
+    box-shadow: 0 0 20px rgba(124, 106, 255, 0.4), 0 0 40px rgba(124, 106, 255, 0.15);
     transition: all 0.3s ease;
-    margin-left: 6px;
+    margin-left: 4px;
     animation: glowPulse 3s ease-in-out infinite;
 }
 
 .nav-cta:hover {
-    box-shadow: 0 0 30px rgba(124, 106, 255, 0.6),
-                0 0 60px rgba(124, 106, 255, 0.25);
+    box-shadow: 0 0 30px rgba(124, 106, 255, 0.6), 0 0 60px rgba(124, 106, 255, 0.25);
     transform: translateY(-1px);
 }
 
@@ -130,9 +128,9 @@ nav {
     padding: 100px 60px 60px;
     position: relative;
     overflow: hidden;
+    width: 100%;
 }
 
-/* background glow left */
 .hero::before {
     content: '';
     position: absolute;
@@ -144,7 +142,6 @@ nav {
     pointer-events: none;
 }
 
-/* background glow right */
 .hero::after {
     content: '';
     position: absolute;
@@ -170,8 +167,7 @@ nav {
 .hero-photo-wrap {
     flex-shrink: 0;
     position: relative;
-    animation: fadeLeft 1s ease 0.2s both,
-               float 6s ease-in-out 1.2s infinite;
+    animation: fadeLeft 1s ease 0.2s both, float 6s ease-in-out 1.2s infinite;
 }
 
 .photo-ring {
@@ -182,8 +178,7 @@ nav {
     background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
     background-size: 200% 200%;
     animation: gradientSpin 4s linear infinite;
-    box-shadow: 0 0 40px rgba(124, 106, 255, 0.3),
-                0 0 80px rgba(124, 106, 255, 0.1);
+    box-shadow: 0 0 40px rgba(124, 106, 255, 0.3), 0 0 80px rgba(124, 106, 255, 0.1);
 }
 
 .photo-inner {
@@ -231,6 +226,7 @@ nav {
     color: #4ade80;
     font-weight: 500;
     backdrop-filter: blur(10px);
+    white-space: nowrap;
 }
 
 .dot {
@@ -238,12 +234,14 @@ nav {
     height: 7px;
     background: #4ade80;
     border-radius: 50%;
+    flex-shrink: 0;
     animation: blink 2s ease-in-out infinite;
 }
 
 /* ── HERO TEXT ── */
 .hero-text {
     flex: 1;
+    min-width: 0;
     animation: fadeRight 1s ease 0.3s both;
 }
 
@@ -260,6 +258,7 @@ nav {
     font-weight: 500;
     margin-bottom: 24px;
     letter-spacing: 0.5px;
+    max-width: 100%;
 }
 
 .hero-name {
@@ -269,6 +268,7 @@ nav {
     line-height: 1.05;
     margin-bottom: 16px;
     letter-spacing: -1px;
+    word-break: break-word;
 }
 
 .hero-name .line1 {
@@ -288,11 +288,12 @@ nav {
 }
 
 .hero-title {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--muted);
     margin-bottom: 20px;
     font-weight: 400;
     letter-spacing: 0.3px;
+    word-break: break-word;
 }
 
 .hero-title strong {
@@ -306,6 +307,7 @@ nav {
     line-height: 1.75;
     margin-bottom: 36px;
     max-width: 460px;
+    word-break: break-word;
 }
 
 /* ── SOCIAL LINKS ── */
@@ -313,6 +315,7 @@ nav {
     display: flex;
     gap: 12px;
     margin-bottom: 36px;
+    flex-wrap: wrap;
 }
 
 .social-link {
@@ -329,6 +332,7 @@ nav {
     background: var(--card);
     transition: all 0.25s ease;
     backdrop-filter: blur(10px);
+    white-space: nowrap;
 }
 
 .social-link:hover {
@@ -339,14 +343,13 @@ nav {
     box-shadow: 0 8px 24px rgba(124, 106, 255, 0.15);
 }
 
-.social-icon {
-    font-size: 16px;
-}
+.social-icon { font-size: 16px; }
 
 /* ── CTA BUTTONS ── */
 .hero-ctas {
     display: flex;
     gap: 14px;
+    flex-wrap: wrap;
 }
 
 .cta-primary {
@@ -359,6 +362,7 @@ nav {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     box-shadow: 0 4px 24px rgba(124, 106, 255, 0.35);
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .cta-primary:hover {
@@ -376,6 +380,7 @@ nav {
     border: 1px solid var(--border);
     background: var(--card);
     transition: all 0.25s ease;
+    white-space: nowrap;
 }
 
 .cta-secondary:hover {
@@ -391,6 +396,7 @@ nav {
     border-top: 1px solid var(--border);
     display: flex;
     gap: 32px;
+    flex-wrap: wrap;
 }
 
 .exp-num {
@@ -419,6 +425,7 @@ nav {
     position: relative;
     z-index: 1;
     border-top: 1px solid var(--border);
+    width: 100%;
 }
 
 .section-eyebrow {
@@ -454,6 +461,7 @@ nav {
     gap: 14px;
     transition: all 0.3s ease;
     cursor: default;
+    min-width: 0;
 }
 
 .skill-card:hover {
@@ -463,15 +471,16 @@ nav {
     box-shadow: 0 12px 30px rgba(124, 106, 255, 0.1);
 }
 
-.skill-emoji {
-    font-size: 24px;
-}
+.skill-emoji { font-size: 24px; flex-shrink: 0; }
+
+.skill-info { min-width: 0; }
 
 .skill-name {
     font-size: 14px;
     font-weight: 600;
     color: var(--text);
     margin-bottom: 2px;
+    word-break: break-word;
 }
 
 .skill-tag {
@@ -487,6 +496,7 @@ nav {
     border-top: 1px solid var(--border);
     position: relative;
     z-index: 1;
+    width: 100%;
 }
 
 .projects-grid {
@@ -503,13 +513,13 @@ nav {
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
+    min-width: 0;
 }
 
 .proj-card:hover {
     border-color: rgba(124, 106, 255, 0.25);
     transform: translateY(-4px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
-                0 0 40px rgba(124, 106, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(124, 106, 255, 0.08);
 }
 
 .proj-card::before {
@@ -522,9 +532,7 @@ nav {
     transition: opacity 0.3s;
 }
 
-.proj-card:hover::before {
-    opacity: 1;
-}
+.proj-card:hover::before { opacity: 1; }
 
 .proj-type {
     display: inline-block;
@@ -538,6 +546,8 @@ nav {
     padding: 3px 10px;
     border-radius: 4px;
     margin-bottom: 16px;
+    max-width: 100%;
+    word-break: break-word;
 }
 
 .proj-name {
@@ -546,6 +556,7 @@ nav {
     font-weight: 700;
     margin-bottom: 10px;
     color: var(--text);
+    word-break: break-word;
 }
 
 .proj-desc {
@@ -553,6 +564,7 @@ nav {
     color: var(--muted);
     line-height: 1.7;
     margin-bottom: 22px;
+    word-break: break-word;
 }
 
 .proj-tech {
@@ -569,12 +581,10 @@ nav {
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 3px 10px;
     border-radius: 50px;
+    white-space: nowrap;
 }
 
-.proj-links {
-    display: flex;
-    gap: 10px;
-}
+.proj-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .proj-link {
     text-decoration: none;
@@ -585,11 +595,10 @@ nav {
     border: 1px solid rgba(124, 106, 255, 0.25);
     border-radius: 50px;
     transition: all 0.2s;
+    white-space: nowrap;
 }
 
-.proj-link:hover {
-    background: rgba(124, 106, 255, 0.1);
-}
+.proj-link:hover { background: rgba(124, 106, 255, 0.1); }
 
 .proj-link.ghost {
     color: var(--muted);
@@ -601,7 +610,6 @@ nav {
     background: rgba(255, 255, 255, 0.05);
 }
 
-/* Coming soon card */
 .proj-card.coming-soon {
     display: flex;
     align-items: center;
@@ -620,10 +628,7 @@ nav {
     color: #475569;
 }
 
-.coming-sub {
-    font-size: 12px;
-    color: #334155;
-}
+.coming-sub { font-size: 12px; color: #334155; }
 
 /* ============================================
    CONTACT SECTION
@@ -634,6 +639,7 @@ nav {
     position: relative;
     z-index: 1;
     text-align: center;
+    width: 100%;
 }
 
 .contact::before {
@@ -687,6 +693,7 @@ nav {
     display: flex;
     align-items: center;
     gap: 8px;
+    white-space: nowrap;
 }
 
 .contact-btn.primary {
@@ -717,12 +724,14 @@ nav {
    ============================================ */
 footer {
     text-align: center;
-    padding: 28px;
+    padding: 28px 20px;
     font-size: 12px;
     color: var(--muted);
     border-top: 1px solid var(--border);
     position: relative;
     z-index: 1;
+    word-break: break-word;
+    line-height: 1.6;
 }
 
 /* ============================================
@@ -762,60 +771,245 @@ footer {
 @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50%       { transform: translateY(-8px); }
-    @media (max-width: 768px) {
+}
 
-    body {
-        overflow-x: hidden;
+/* ============================================
+   TABLET — MAX 900px
+   ============================================ */
+@media (max-width: 900px) {
+
+    .skills { padding: 60px 40px; }
+    .projects { padding: 60px 40px; }
+    .contact { padding: 60px 40px; }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    /* NAVBAR */
-    nav {
-        flex-wrap: wrap;
-        width: 95%;
-        gap: 8px;
-    }
-
-    /* HERO */
     .hero {
-        padding: 100px 20px;
-        text-align: center;
+        padding: 100px 40px 60px;
+    }
+}
+
+/* ============================================
+   MOBILE — MAX 768px
+   ============================================ */
+@media (max-width: 768px) {
+
+    /* NAVBAR — shrink to fit */
+    nav {
+        top: 12px;
+        width: 94vw;
+        max-width: 94vw;
+        padding: 6px 8px;
+        gap: 2px;
+        justify-content: center;
+    }
+
+    .nav-logo {
+        font-size: 13px;
+        padding: 4px 8px;
+        margin-right: 2px;
+    }
+
+    .nav-btn {
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+
+    .nav-cta {
+        font-size: 11px;
+        padding: 6px 12px;
+        margin-left: 2px;
+    }
+
+    /* HERO — stack vertically, center everything */
+    .hero {
+        padding: 100px 20px 50px;
+        min-height: auto;
+        align-items: flex-start;
     }
 
     .hero-inner {
-        flex-direction: column !important;
+        flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 30px;
+        gap: 32px;
+        width: 100%;
+    }
+
+    /* photo smaller */
+    .photo-ring {
+        width: 160px;
+        height: 160px;
+    }
+
+    .status-dot {
+        bottom: 4px;
+        right: 4px;
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    /* hero text full width, centered */
+    .hero-text {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-eyebrow {
+        font-size: 11px;
+        padding: 5px 12px;
+        text-align: center;
+    }
+
+    .hero-name {
+        font-size: 34px;
+        letter-spacing: -0.5px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero-name .line1 {
+        font-size: 20px;
+    }
+
+    .hero-title {
+        font-size: 13px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero-bio {
+        font-size: 14px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-social {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero-ctas {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .cta-primary, .cta-secondary {
+        font-size: 13px;
+        padding: 11px 22px;
+    }
+
+    .exp-strip {
+        justify-content: center;
+        gap: 20px;
+        margin-top: 28px;
+        padding-top: 20px;
+        width: 100%;
+    }
+
+    /* SKILLS */
+    .skills {
+        padding: 50px 16px;
+    }
+
+    .section-title {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .skill-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .skill-emoji { font-size: 20px; }
+
+    .skill-name { font-size: 13px; }
+
+    .skill-tag { font-size: 10px; }
+
+    /* PROJECTS */
+    .projects {
+        padding: 50px 16px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .proj-card {
+        padding: 22px;
+    }
+
+    .proj-name { font-size: 18px; }
+
+    /* CONTACT */
+    .contact {
+        padding: 50px 16px;
+    }
+
+    .contact-title {
+        font-size: 30px;
+    }
+
+    .contact-sub {
+        font-size: 14px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .contact-btn {
+        justify-content: center;
+        width: 100%;
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 11px;
+        padding: 20px 16px;
+    }
+}
+
+/* ============================================
+   SMALL PHONES — MAX 400px
+   ============================================ */
+@media (max-width: 400px) {
+
+    .nav-logo { display: none; }
+
+    nav {
+        justify-content: center;
+        gap: 4px;
     }
 
     .hero-name {
         font-size: 28px;
     }
 
-    /* ABOUT / TEXT FIX */
-    p {
-        word-wrap: break-word;
+    .photo-ring {
+        width: 140px;
+        height: 140px;
     }
 
-    /* SKILLS */
     .skills-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
     }
 
-    /* PROJECTS */
-    .projects-grid {
-        grid-template-columns: 1fr !important;
+    .hero-title {
+        font-size: 12px;
     }
-
-    /* CONTACT */
-    .contact-links {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .contact-title {
-        font-size: 28px;
-    }
-}
-}
+} 
